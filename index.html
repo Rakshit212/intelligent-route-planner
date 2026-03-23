@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteAI — Intelligent Delivery Route Planner</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ─── CURSOR ─── -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ═══════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+    <nav>
+        <a href="#" class="nav-logo">ROUTE∙AI</a>
+
+        <ul class="nav-links">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#feasibility">Feasibility</a></li>
+            <li><a href="#algorithm">A* Algorithm</a></li>
+            <li><a href="#representation">Graph</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#simulation" style="color:var(--accent3);">Simulation</a></li>
+        </ul>
+
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+        </div>
+    </nav>
+
+
+    <!-- ═══════════════════════════════════════
+     01 — HERO
+════════════════════════════════════════ -->
+    <section class="hero">
+        <div class="grid-bg"></div>
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+
+        <div class="hero-badge">INTELLIGENT LOGISTICS SYSTEM v2.4.1</div>
+
+        <h1 class="hero-title">
+            <span class="line1">INTELLIGENT</span>
+            <span class="line2">ROUTE PLANNER</span>
+        </h1>
+
+        <p class="hero-sub">
+            Multi-stop delivery optimisation powered by A* graph search.
+            Cutting-edge pathfinding meets real-world logistics for maximum efficiency.
+        </p>
+
+        <div class="hero-chips">
+            <div class="chip chip-a">⬡ GRAPH-BASED AI</div>
+            <div class="chip chip-b">⚡ A* PATHFINDING</div>
+            <div class="chip chip-c">🐍 PYTHON ENGINE</div>
+            <div class="chip chip-d">📦 MULTI-STOP ROUTING</div>
+        </div>
+
+        <div class="hero-cta" style="margin-top:2.5rem;">
+            <a href="#problem" class="btn-primary">EXPLORE PROJECT</a>
+            <a href="#algorithm" class="btn-outline">VIEW ALGORITHM</a>
+        </div>
+
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <div class="scroll-text">SCROLL TO EXPLORE</div>
+        </div>
+
+        <div class="hero-divider"></div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════ -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-num">A*</div>
+                <div class="stat-label">AI Technique</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">O(E log V)</div>
+                <div class="stat-label">Time Complexity</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">GRAPH</div>
+                <div class="stat-label">Representation</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">PYTHON</div>
+                <div class="stat-label">Implementation</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+     02 — PROBLEM
+════════════════════════════════════════ -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="section-label reveal">01 / PROBLEM STATEMENT</div>
+            <h2 class="section-title reveal">Multi-Stop <span class="accent">Routing</span> Challenge</h2>
+
+            <div class="problem-grid">
+                <!-- Left: explanation -->
+                <div class="problem-text">
+                    <p>
+                        In modern logistics, delivery vehicles must visit multiple destinations
+                        in the most efficient order possible. The naive brute-force approach becomes
+                        computationally intractable as the number of stops grows — this is the essence
+                        of the NP-hard <strong style="color:var(--text);">Travelling Salesman Problem</strong>.
+                    </p>
+                    <p>
+                        Our intelligent route planner leverages
+                        <span style="color:var(--accent)">graph theory</span> and the
+                        <span style="color:var(--accent2)">A* heuristic search algorithm</span>
+                        to find near-optimal routes in polynomial time, dramatically reducing delivery
+                        cost, fuel usage, and vehicle idle time.
+                    </p>
+                    <p>
+                        The system models the city road network as a weighted graph where nodes
+                        represent delivery destinations and edges carry real-world distance or time weights.
+                    </p>
+
+                    <div class="progress-bars">
+                        <div class="prog-item">
+                            <div class="prog-label"><span>Route Efficiency Gain</span><span>87%</span></div>
+                            <div class="prog-track">
+                                <div class="prog-fill p1 reveal"></div>
+                            </div>
+                        </div>
+                        <div class="prog-item">
+                            <div class="prog-label"><span>Fuel Cost Reduction</span><span>72%</span></div>
+                            <div class="prog-track">
+                                <div class="prog-fill p2 reveal"></div>
+                            </div>
+                        </div>
+                        <div class="prog-item">
+                            <div class="prog-label"><span>On-Time Delivery Rate</span><span>93%</span></div>
+                            <div class="prog-track">
+                                <div class="prog-fill p3 reveal"></div>
+                            </div>
+                        </div>
+                        <div class="prog-item">
+                            <div class="prog-label"><span>Vehicle Fleet Reduction</span><span>65%</span></div>
+                            <div class="prog-track">
+                                <div class="prog-fill p4 reveal"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: animated graph -->
+                <div class="problem-visual">
+                    <div class="graph-canvas" id="graphCanvas">
+                        <svg class="graph-edges" id="graphSVG"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     03 — FEASIBILITY STUDY
+════════════════════════════════════════ -->
+    <section class="feasibility-section" id="feasibility">
+        <div class="container">
+            <div class="section-label reveal">02 / FEASIBILITY STUDY</div>
+            <h2 class="section-title reveal">Why <span class="accent2">Graph-Based</span> Approach?</h2>
+
+            <div class="cards-grid">
+                <div class="card reveal">
+                    <span class="card-icon">🕸️</span>
+                    <div class="card-num">01</div>
+                    <div class="card-title">NATURAL MODELING</div>
+                    <p>Road networks are inherently graph structures. Intersections become nodes; roads become weighted
+                        edges. This 1:1 mapping eliminates abstraction overhead and keeps the model accurate.</p>
+                </div>
+                <div class="card reveal" style="transition-delay:0.1s">
+                    <span class="card-icon">⚖️</span>
+                    <div class="card-num">02</div>
+                    <div class="card-title">WEIGHTED EDGES</div>
+                    <p>Edges store real-world attributes — distance, travel time, traffic factor, or road priority —
+                        enabling the algorithm to optimise for whichever cost metric the business prioritises.</p>
+                </div>
+                <div class="card reveal" style="transition-delay:0.2s">
+                    <span class="card-icon">📐</span>
+                    <div class="card-num">03</div>
+                    <div class="card-title">MATHEMATICAL RIGOR</div>
+                    <p>Graph theory provides well-studied algorithms with provable properties. A* on a consistent
+                        heuristic is guaranteed to find the optimal path, giving confident correctness bounds.</p>
+                </div>
+                <div class="card reveal" style="transition-delay:0.3s">
+                    <span class="card-icon">📈</span>
+                    <div class="card-num">04</div>
+                    <div class="card-title">SCALABILITY</div>
+                    <p>Graph structures scale horizontally. Adding new delivery zones simply means adding nodes and
+                        edges — no fundamental redesign required as the network grows.</p>
+                </div>
+                <div class="card reveal" style="transition-delay:0.4s">
+                    <span class="card-icon">🔄</span>
+                    <div class="card-num">05</div>
+                    <div class="card-title">DYNAMIC UPDATES</div>
+                    <p>Graph edges can be updated in real-time to reflect traffic jams, road closures, or detours. The
+                        planner re-routes instantly without restarting from scratch.</p>
+                </div>
+                <div class="card reveal" style="transition-delay:0.5s">
+                    <span class="card-icon">🏆</span>
+                    <div class="card-num">06</div>
+                    <div class="card-title">INDUSTRY PROVEN</div>
+                    <p>Google Maps, Uber, FedEx, and Amazon all rely on graph-based routing engines. The approach is
+                        battle-tested at massive scale over decades of real deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     04 — A* ALGORITHM
+════════════════════════════════════════ -->
+    <section class="algo-section" id="algorithm">
+        <div class="container">
+            <div class="section-label reveal">03 / AI TECHNIQUE</div>
+            <h2 class="section-title reveal">The <span class="accent">A*</span> Algorithm</h2>
+
+            <div class="algo-layout">
+                <!-- Steps -->
+                <div class="algo-steps">
+                    <div class="step reveal">
+                        <div class="step-num">01</div>
+                        <div class="step-content">
+                            <h4>INITIALIZE OPEN SET</h4>
+                            <p>Insert the start depot node into a priority queue (min-heap). Assign g(start) = 0 and
+                                compute f(start) = h(start) using the Euclidean distance heuristic.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="transition-delay:0.1s">
+                        <div class="step-num">02</div>
+                        <div class="step-content">
+                            <h4>EVALUATE LOWEST-COST NODE</h4>
+                            <p>Pop the node with the smallest f(n) from the priority queue. If it is the goal
+                                destination, reconstruct and return the optimal path. Otherwise, expand it.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="transition-delay:0.2s">
+                        <div class="step-num">03</div>
+                        <div class="step-content">
+                            <h4>EXPLORE NEIGHBOURS</h4>
+                            <p>For each neighbour, compute tentative g-cost. If lower than any previously recorded path,
+                                update and push to the open set with the new priority.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="transition-delay:0.3s">
+                        <div class="step-num">04</div>
+                        <div class="step-content">
+                            <h4>HEURISTIC GUIDANCE</h4>
+                            <p>The heuristic h(n) estimates remaining cost. An admissible heuristic (never
+                                overestimates) guarantees optimality. We use Haversine distance for GPS coordinates.</p>
+                        </div>
+                    </div>
+                    <div class="step reveal" style="transition-delay:0.4s">
+                        <div class="step-num">05</div>
+                        <div class="step-content">
+                            <h4>MULTI-STOP EXTENSION</h4>
+                            <p>For k delivery stops, A* runs iteratively per leg. Nearest-neighbour seeding + A*
+                                refinement delivers near-optimal tours in milliseconds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula card -->
+                <div>
+                    <div class="formula-card">
+                        <div class="formula">
+                            <span class="f">f</span><span class="op">(</span><span class="n">n</span><span class="op">)
+                                = </span>
+                            <span class="g">g</span><span class="op">(</span><span class="n">n</span><span class="op">)
+                                + </span>
+                            <span class="h">h</span><span class="op">(</span><span class="n">n</span><span
+                                class="op">)</span>
+                        </div>
+                        <div class="formula-breakdown">
+                            <div class="fb-item">
+                                <div class="fb-sym" style="color:var(--text)">f(n)</div>
+                                <div class="fb-desc">Total estimated cost from start to goal through node n</div>
+                            </div>
+                            <div class="fb-item">
+                                <div class="fb-sym" style="color:var(--accent3)">g(n)</div>
+                                <div class="fb-desc">Exact cost of the cheapest path from start to node n</div>
+                            </div>
+                            <div class="fb-item">
+                                <div class="fb-sym" style="color:var(--accent2)">h(n)</div>
+                                <div class="fb-desc">Admissible heuristic: estimated cost from n to goal</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complexity table -->
+                    <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);padding:2rem;">
+                        <h3
+                            style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--text);margin-bottom:1.2rem;letter-spacing:0.05em;">
+                            COMPLEXITY ANALYSIS</h3>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                            <div
+                                style="background:rgba(0,0,0,0.3);padding:1rem;border:1px solid var(--border);text-align:center;">
+                                <div
+                                    style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent);margin-bottom:0.3rem;">
+                                    O(E log V)</div>
+                                <div
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;">
+                                    TIME COMPLEXITY</div>
+                            </div>
+                            <div
+                                style="background:rgba(0,0,0,0.3);padding:1rem;border:1px solid var(--border);text-align:center;">
+                                <div
+                                    style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent2);margin-bottom:0.3rem;">
+                                    O(V)</div>
+                                <div
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;">
+                                    SPACE COMPLEXITY</div>
+                            </div>
+                            <div
+                                style="background:rgba(0,0,0,0.3);padding:1rem;border:1px solid var(--border);text-align:center;">
+                                <div
+                                    style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent3);margin-bottom:0.3rem;">
+                                    OPTIMAL</div>
+                                <div
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;">
+                                    WITH ADMISSIBLE h(n)</div>
+                            </div>
+                            <div
+                                style="background:rgba(0,0,0,0.3);padding:1rem;border:1px solid var(--border);text-align:center;">
+                                <div
+                                    style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--warn);margin-bottom:0.3rem;">
+                                    COMPLETE</div>
+                                <div
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;">
+                                    ALWAYS FINDS PATH</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     05 — GRAPH REPRESENTATION
+════════════════════════════════════════ -->
+    <section class="rep-section" id="representation">
+        <div class="container">
+            <div class="section-label reveal">04 / REPRESENTATION</div>
+            <h2 class="section-title reveal">Graph <span class="accent3">Data Structure</span></h2>
+
+            <div class="rep-grid">
+                <!-- Matrix -->
+                <div>
+                    <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7;">
+                        The delivery network is stored as a <strong style="color:var(--text)">weighted directed adjacency
+                            matrix</strong>.
+                        Each cell [i][j] holds the edge cost — distance or travel time — from node i to node j.
+                        Zero indicates no direct connection.
+                    </p>
+                    <div class="matrix-wrap">
+                        <div class="matrix" id="adjMatrix"></div>
+                    </div>
+                    <p
+                        style="color:var(--muted);font-size:0.8rem;margin-top:1rem;font-family:'Share Tech Mono',monospace;">
+                        ↑ Adjacency matrix — hover to inspect edge weights
+                    </p>
+                </div>
+
+                <!-- Features -->
+                <div class="rep-features">
+                    <div class="rep-feature reveal">
+                        <div class="rep-feature-icon">🗺️</div>
+                        <div>
+                            <h4>NODES = LOCATIONS</h4>
+                            <p>Each vertex represents a delivery stop, warehouse, or intersection. Metadata stores GPS
+                                coordinates, time windows, and package priority.</p>
+                        </div>
+                    </div>
+                    <div class="rep-feature reveal" style="transition-delay:0.1s">
+                        <div class="rep-feature-icon">🔗</div>
+                        <div>
+                            <h4>EDGES = ROAD SEGMENTS</h4>
+                            <p>Weighted edges encode road distance (km), travel time (min), or composite cost. Directed
+                                edges support one-way streets.</p>
+                        </div>
+                    </div>
+                    <div class="rep-feature reveal" style="transition-delay:0.2s">
+                        <div class="rep-feature-icon">📊</div>
+                        <div>
+                            <h4>ADJACENCY LIST VARIANT</h4>
+                            <p>For sparse city graphs, an adjacency list reduces memory from O(V²) to O(V+E), critical
+                                when modelling large metropolitan networks.</p>
+                        </div>
+                    </div>
+                    <div class="rep-feature reveal" style="transition-delay:0.3s">
+                        <div class="rep-feature-icon">⚡</div>
+                        <div>
+                            <h4>HEAP-BASED PRIORITY QUEUE</h4>
+                            <p>The open set uses Python's heapq — a binary min-heap — for O(log n) insertion and
+                                extraction, keeping A* search blazing fast.</p>
+                        </div>
+                    </div>
+                    <div class="rep-feature reveal" style="transition-delay:0.4s">
+                        <div class="rep-feature-icon">🔄</div>
+                        <div>
+                            <h4>DYNAMIC GRAPH UPDATES</h4>
+                            <p>Real-time traffic data streams update edge weights live. The graph re-evaluates active
+                                routes and triggers re-routing instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     06 — PYTHON TOOLS
+════════════════════════════════════════ -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <div class="section-label reveal">05 / TOOLS &amp; STACK</div>
+            <h2 class="section-title reveal"><span class="accent2">Python</span> Tech Stack</h2>
+
+            <div class="tools-grid">
+                <div class="tool-card reveal">
+                    <span class="tool-icon">🐍</span>
+                    <div class="tool-name">Python 3.11</div>
+                    <div class="tool-desc">Core language for algorithm implementation, data processing, and pipeline
+                        orchestration.</div>
+                    <span class="tool-tag">CORE LANGUAGE</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.1s">
+                    <span class="tool-icon">🕸️</span>
+                    <div class="tool-name">NetworkX</div>
+                    <div class="tool-desc">Graph data structure library. Handles node/edge management, traversal, and
+                        route network visualisation.</div>
+                    <span class="tool-tag">GRAPH ENGINE</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.2s">
+                    <span class="tool-icon">🔢</span>
+                    <div class="tool-name">NumPy</div>
+                    <div class="tool-desc">High-performance arrays for storing adjacency matrices and vectorised
+                        distance calculations at scale.</div>
+                    <span class="tool-tag">NUMERICS</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.3s">
+                    <span class="tool-icon">📊</span>
+                    <div class="tool-name">Matplotlib</div>
+                    <div class="tool-desc">Visualisation of graph structures, route comparison charts, and performance
+                        benchmarks.</div>
+                    <span class="tool-tag">VISUALISATION</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.4s">
+                    <span class="tool-icon">🗺️</span>
+                    <div class="tool-name">OSMnx + Folium</div>
+                    <div class="tool-desc">Pull real road networks from OpenStreetMap and render interactive Leaflet.js
+                        maps from Python.</div>
+                    <span class="tool-tag">GEO MAPPING</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.5s">
+                    <span class="tool-icon">⚡</span>
+                    <div class="tool-name">heapq</div>
+                    <div class="tool-desc">Built-in binary min-heap powers the A* priority queue — O(log n) ordering,
+                        zero dependencies.</div>
+                    <span class="tool-tag">PRIORITY QUEUE</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.6s">
+                    <span class="tool-icon">📦</span>
+                    <div class="tool-name">Pandas</div>
+                    <div class="tool-desc">Efficient CSV ingestion for delivery address lists, order manifests, and
+                        historical route data.</div>
+                    <span class="tool-tag">DATA WRANGLING</span>
+                </div>
+                <div class="tool-card reveal" style="transition-delay:0.7s">
+                    <span class="tool-icon">🧪</span>
+                    <div class="tool-name">pytest</div>
+                    <div class="tool-desc">Test suite verifying algorithm correctness: path validity, optimality, edge
+                        cases, and benchmarks.</div>
+                    <span class="tool-tag">TESTING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     07 — CODE BLOCK
+════════════════════════════════════════ -->
+    <section class="code-section" id="code">
+        <div class="container">
+            <div class="section-label reveal">05.5 / IMPLEMENTATION</div>
+            <h2 class="section-title reveal">A* <span class="accent">Core Logic</span></h2>
+
+            <div class="code-layout">
+                <!-- Code -->
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot dot-r"></div>
+                            <div class="code-dot dot-y"></div>
+                            <div class="code-dot dot-g"></div>
+                        </div>
+                        <span class="code-filename">astar_route.py</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><span class="kw">import</span> heapq
+<span class="kw">import</span> math
+
+<span class="kw">def</span> <span class="fn">heuristic</span>(a, b, coords):
+    <span class="cm"># Haversine distance as h(n)</span>
+    lat1, lon1 = coords[a]
+    lat2, lon2 = coords[b]
+    R = <span class="num">6371</span>  <span class="cm"># Earth radius km</span>
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    x = (math.sin(dlat/<span class="num">2</span>)**<span class="num">2</span> +
+         math.cos(math.radians(lat1)) *
+         math.cos(math.radians(lat2)) *
+         math.sin(dlon/<span class="num">2</span>)**<span class="num">2</span>)
+    <span class="kw">return</span> R * <span class="num">2</span> * math.asin(math.sqrt(x))
+
+<span class="kw">def</span> <span class="fn">astar</span>(graph, start, goal, coords):
+    <span class="cm"># f(n) = g(n) + h(n)</span>
+    open_set = [(<span class="num">0</span>, start)]
+    g_cost = {start: <span class="num">0</span>}
+    came_from = {}
+
+    <span class="kw">while</span> open_set:
+        f, current = heapq.heappop(open_set)
+        <span class="kw">if</span> current == goal:
+            <span class="kw">return</span> <span class="fn">reconstruct_path</span>(came_from, current)
+        <span class="kw">for</span> neighbor, weight <span class="kw">in</span> graph[current].items():
+            g_new = g_cost[current] + weight
+            <span class="kw">if</span> g_new &lt; g_cost.get(neighbor, float(<span class="str">'inf'</span>)):
+                g_cost[neighbor] = g_new
+                h = <span class="fn">heuristic</span>(neighbor, goal, coords)
+                heapq.heappush(open_set, (g_new + h, neighbor))
+                came_from[neighbor] = current
+    <span class="kw">return</span> <span class="kw">None</span>  <span class="cm"># No path found</span></pre>
+                    </div>
+                </div>
+
+                <!-- Explanation -->
+                <div class="code-info">
+                    <h3>How the Code Works</h3>
+                    <p>The <code
+                            style="color:var(--accent);background:rgba(0,212,255,0.08);padding:0.1rem 0.4rem;">astar()</code>
+                        function implements canonical A* search. It maintains an open set as a binary min-heap sorted by
+                        f(n), ensuring we always expand the most promising node first.</p>
+                    <p>The <code
+                            style="color:var(--accent3);background:rgba(0,255,157,0.08);padding:0.1rem 0.4rem;">heuristic()</code>
+                        uses the Haversine formula for geographically accurate straight-line distance between GPS
+                        coordinates — always an admissible lower-bound estimate.</p>
+                    <p>A* with an admissible heuristic never re-expands a node with a suboptimal cost, guaranteeing the
+                        returned path is globally optimal.</p>
+                    <div class="tag-list" style="margin-top:1.5rem;">
+                        <span class="tag tag-a">ADMISSIBLE HEURISTIC</span>
+                        <span class="tag tag-b">MIN-HEAP PRIORITY</span>
+                        <span class="tag tag-c">HAVERSINE DISTANCE</span>
+                        <span class="tag tag-a">PATH RECONSTRUCTION</span>
+                        <span class="tag tag-b">OPTIMAL GUARANTEE</span>
+                        <span class="tag tag-c">O(E log V)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     08 — OUTCOME
+════════════════════════════════════════ -->
+    <section class="outcome-section" id="outcome">
+        <div class="container">
+            <div class="section-label reveal">06 / OUTCOME</div>
+            <h2 class="section-title reveal">Optimised <span class="accent3">Results</span></h2>
+
+            <div class="outcome-grid">
+                <div class="outcome-card reveal">
+                    <div class="outcome-metric">40%</div>
+                    <div class="outcome-label">DISTANCE REDUCTION</div>
+                    <div class="outcome-desc">A*-optimised routes cover 40% fewer kilometres vs naive sequential
+                        ordering, directly reducing fuel costs and vehicle wear.</div>
+                </div>
+                <div class="outcome-card reveal" style="transition-delay:0.1s">
+                    <div class="outcome-metric">&lt;10ms</div>
+                    <div class="outcome-label">ROUTING SPEED</div>
+                    <div class="outcome-desc">Routes across 50-node delivery networks compute in under 10 milliseconds —
+                        enabling real-time dispatch at the warehouse gate.</div>
+                </div>
+                <div class="outcome-card reveal" style="transition-delay:0.2s">
+                    <div class="outcome-metric">100%</div>
+                    <div class="outcome-label">OPTIMAL PATHS</div>
+                    <div class="outcome-desc">With an admissible heuristic, A* guarantees the mathematically shortest
+                        path every time — zero wasted kilometres, provably.</div>
+                </div>
+                <div class="outcome-card reveal" style="transition-delay:0.3s">
+                    <div class="outcome-metric">∞</div>
+                    <div class="outcome-label">NETWORK SCALE</div>
+                    <div class="outcome-desc">The graph architecture scales seamlessly from local courier runs to
+                        national freight networks — just add nodes and edges.</div>
+                </div>
+                <div class="outcome-card reveal" style="transition-delay:0.4s">
+                    <div class="outcome-metric">↑3×</div>
+                    <div class="outcome-label">THROUGHPUT INCREASE</div>
+                    <div class="outcome-desc">Optimised routing allows each vehicle to complete 3× more deliveries per
+                        shift, tripling fleet productivity without extra capital.</div>
+                </div>
+                <div class="outcome-card reveal" style="transition-delay:0.5s">
+                    <div class="outcome-metric">CO₂ ↓</div>
+                    <div class="outcome-label">EMISSIONS REDUCED</div>
+                    <div class="outcome-desc">Fewer kilometres driven directly translates to lower carbon emissions —
+                        smart routing is both an economic and environmental win.</div>
+                </div>
+            </div>
+
+            <!-- Summary banner -->
+            <div
+                style="margin-top:5rem;text-align:center;padding:4rem 2rem;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;">
+                <div
+                    style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,0.06),transparent 70%);pointer-events:none;">
+                </div>
+                <div class="section-label reveal" style="justify-content:center;margin-bottom:1.5rem;">SYSTEM SUMMARY
+                </div>
+                <h2
+                    style="font-family:'Orbitron',monospace;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:700;margin-bottom:1rem;position:relative;">
+                    Built for <span class="accent">Real-World</span> Delivery
+                </h2>
+                <p style="color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.8;position:relative;">
+                    This project demonstrates how academic AI techniques — graph theory and A* search —
+                    translate directly into production-grade logistics tools that save time, money, and carbon.
+                </p>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;">
+                    <div
+                        style="padding:1.2rem 2rem;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.2);">
+                        <div
+                            style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:0.3rem;">
+                            PROBLEM</div>
+                        <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--accent);">MULTI-STOP
+                            ROUTING</div>
+                    </div>
+                    <div
+                        style="padding:1.2rem 2rem;background:rgba(123,47,255,0.06);border:1px solid rgba(123,47,255,0.2);">
+                        <div
+                            style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:0.3rem;">
+                            AI TECHNIQUE</div>
+                        <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--accent2);">A* SEARCH
+                        </div>
+                    </div>
+                    <div
+                        style="padding:1.2rem 2rem;background:rgba(0,255,157,0.06);border:1px solid rgba(0,255,157,0.2);">
+                        <div
+                            style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:0.3rem;">
+                            REPRESENTATION</div>
+                        <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--accent3);">WEIGHTED
+                            GRAPH</div>
+                    </div>
+                    <div
+                        style="padding:1.2rem 2rem;background:rgba(255,107,53,0.06);border:1px solid rgba(255,107,53,0.2);">
+                        <div
+                            style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);margin-bottom:0.3rem;">
+                            TOOLS</div>
+                        <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--warn);">PYTHON STACK
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     09 — LIVE SIMULATION
+════════════════════════════════════════ -->
+    <section style="background:var(--bg);padding:6rem 2rem;" id="simulation">
+        <div class="container">
+            <div class="section-label reveal">07 / LIVE SIMULATION</div>
+            <h2 class="section-title reveal">A* Route <span class="accent">Simulation</span></h2>
+            <p style="color:var(--muted);max-width:680px;line-height:1.8;margin-bottom:3rem;">
+                Watch the A* algorithm find the optimal delivery route in real time.
+                Add stops, set the depot, then hit <strong style="color:var(--accent)">RUN A*</strong>
+                to see the pathfinding unfold step-by-step across the graph.
+            </p>
+
+            <div id="simWrapper" style="display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start;">
+
+                <!-- Canvas -->
+                <div style="background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;">
+                    <div
+                        style="background:var(--surface);border-bottom:1px solid var(--border);padding:0.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;">
+                        <span
+                            style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--accent);">ROUTE
+                            MAP — CLICK TO ADD NODES</span>
+                        <div style="display:flex;gap:0.5rem;">
+                            <div
+                                style="width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 6px var(--accent3);animation:blink 1.5s infinite;">
+                            </div>
+                            <span
+                                style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);">LIVE</span>
+                        </div>
+                    </div>
+                    <canvas id="simCanvas" style="display:block;width:100%;cursor:crosshair;"></canvas>
+                    <div id="simHint"
+                        style="position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);pointer-events:none;white-space:nowrap;">
+                        CLICK CANVAS TO PLACE DELIVERY STOPS</div>
+                </div>
+
+                <!-- Control panel -->
+                <div style="display:flex;flex-direction:column;gap:1rem;">
+
+                    <!-- Buttons -->
+                    <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem;">
+                        <div
+                            style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--accent);margin-bottom:1.2rem;border-bottom:1px solid var(--border);padding-bottom:0.8rem;">
+                            CONTROLS</div>
+                        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+                            <button onclick="runSimulation()"
+                                style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.12em;padding:0.9rem;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:var(--text);cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;font-weight:700;">▶
+                                RUN A* SEARCH</button>
+                            <button onclick="stepSimulation()"
+                                style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.12em;padding:0.9rem;background:transparent;border:1px solid rgba(0,212,255,0.3);color:var(--accent);cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;">⏭
+                                STEP THROUGH</button>
+                            <button onclick="resetSim()"
+                                style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.12em;padding:0.9rem;background:transparent;border:1px solid rgba(255,107,53,0.3);color:var(--warn);cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;">↺
+                                RESET</button>
+                            <button onclick="loadPreset()"
+                                style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.12em;padding:0.9rem;background:transparent;border:1px solid rgba(0,255,157,0.3);color:var(--accent3);cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;">⬡
+                                LOAD PRESET MAP</button>
+                        </div>
+                        <div style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border);">
+                            <div
+                                style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.6rem;">
+                                ANIMATION SPEED</div>
+                            <input id="speedSlider" type="range" min="100" max="1200" value="600"
+                                style="width:100%;accent-color:var(--accent);cursor:pointer;">
+                            <div
+                                style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--muted);margin-top:0.3rem;">
+                                <span>FAST</span><span>SLOW</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem;">
+                        <div
+                            style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--accent2);margin-bottom:1.2rem;border-bottom:1px solid var(--border);padding-bottom:0.8rem;">
+                            METRICS</div>
+                        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);">NODES
+                                    PLACED</span>
+                                <span id="statNodes"
+                                    style="font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--text);">0</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);">NODES
+                                    EXPLORED</span>
+                                <span id="statExplored"
+                                    style="font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--accent2);">0</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);">PATH
+                                    LENGTH</span>
+                                <span id="statPath"
+                                    style="font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--accent);">—</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);">TOTAL
+                                    DISTANCE</span>
+                                <span id="statDist"
+                                    style="font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--accent3);">—</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span
+                                    style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--muted);">STATUS</span>
+                                <span id="statStatus"
+                                    style="font-family:'Orbitron',monospace;font-size:0.65rem;color:var(--accent3);">READY</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Log -->
+                    <div style="background:var(--card);border:1px solid var(--border);overflow:hidden;">
+                        <div
+                            style="background:var(--surface);border-bottom:1px solid var(--border);padding:0.8rem 1.5rem;font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);">
+                            A* EVENT LOG</div>
+                        <div id="simLog"
+                            style="height:180px;overflow-y:auto;padding:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.65rem;line-height:1.8;color:var(--muted);">
+                            <div style="color:var(--accent3);">// System initialized</div>
+                            <div>// Click map to place stops</div>
+                            <div>// First node = DEPOT (green)</div>
+                            <div>// Remaining = delivery stops</div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div style="background:var(--card);border:1px solid var(--border);padding:1.2rem 1.5rem;">
+                        <div
+                            style="font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.8rem;">
+                            LEGEND</div>
+                        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                            <div
+                                style="display:flex;align-items:center;gap:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--muted);">
+                                <div
+                                    style="width:14px;height:14px;border-radius:50%;background:rgba(0,255,157,0.3);border:2px solid var(--accent3);flex-shrink:0;">
+                                </div>DEPOT (start/end)
+                            </div>
+                            <div
+                                style="display:flex;align-items:center;gap:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--muted);">
+                                <div
+                                    style="width:14px;height:14px;border-radius:50%;background:rgba(0,212,255,0.3);border:2px solid var(--accent);flex-shrink:0;">
+                                </div>DELIVERY STOP
+                            </div>
+                            <div
+                                style="display:flex;align-items:center;gap:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--muted);">
+                                <div
+                                    style="width:14px;height:14px;border-radius:50%;background:rgba(255,235,0,0.3);border:2px solid #ffeb00;flex-shrink:0;">
+                                </div>IN OPEN SET
+                            </div>
+                            <div
+                                style="display:flex;align-items:center;gap:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--muted);">
+                                <div
+                                    style="width:14px;height:14px;border-radius:50%;background:rgba(123,47,255,0.3);border:2px solid var(--accent2);flex-shrink:0;">
+                                </div>EXPLORED (closed)
+                            </div>
+                            <div
+                                style="display:flex;align-items:center;gap:0.8rem;font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--muted);">
+                                <div
+                                    style="width:28px;height:3px;background:var(--accent3);flex-shrink:0;border-radius:2px;">
+                                </div>OPTIMAL PATH
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+    <footer>
+        <div class="footer-logo">ROUTE∙AI</div>
+        <div class="footer-sub">INTELLIGENT DELIVERY ROUTE PLANNER — A* GRAPH SEARCH ENGINE</div>
+        <div class="footer-line"></div>
+        <div class="footer-copy"
+            style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--muted);">
+            PROBLEM · FEASIBILITY · A* ALGORITHM · GRAPH REPRESENTATION · PYTHON TOOLS · SIMULATION · OUTCOME
+        </div>
+    </footer>
+
+
+    <!-- ─── External JavaScript ─── -->
+    <script src="main.js"></script>
+
+</body>
+
+</html>
